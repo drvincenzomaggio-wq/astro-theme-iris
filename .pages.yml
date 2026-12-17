@@ -17,9 +17,11 @@ content:
         type: string
         required: true
       - name: description
-        label: Riassunto (Card)
+        label: Riassunto (Card - max 160 caratteri)
         type: text
-        required: true
+        default: " "
+        options:
+          maxlength: 160
       - name: publishDate
         label: Data di pubblicazione
         type: date

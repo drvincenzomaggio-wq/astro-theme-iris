@@ -8,9 +8,9 @@ content:
     path: src/content/blog
     type: collection
     view:
-      fields: [title, published, category, draft]
+      fields: [ title, publishDate, category, draft ]
       primary: title
-      sort: [published, title]
+      sort: [ publishDate, title ]
     fields:
       - name: title
         label: Titolo
@@ -19,12 +19,11 @@ content:
       - name: description
         label: Riassunto (Card)
         type: text
-      - name: published
+        required: true
+      - name: publishDate
         label: Data di pubblicazione
         type: date
         required: true
-      - name: publishDate
-        type: date
       - name: category
         label: Categoria
         type: string
@@ -32,17 +31,20 @@ content:
         label: Tag
         type: string
         list: true
-      - name: image
+      - name: heroImage
         label: Immagine di copertina
-        type: image
-      - name: language
-        type: string
+        type: object
+        fields:
+          - name: src
+            label: Immagine
+            type: image
+          - name: alt
+            label: Descrizione immagine
+            type: string
       - name: draft
         label: Bozza (non pubblicare)
         type: boolean
         default: false
-      - name: comment
-        type: boolean
       - name: body
         label: Testo dell'articolo
         type: rich-text
